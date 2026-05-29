@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Collection — empatee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A08;--offblack:#111110;--panel:#141412;
+  --leaf-dark:#3D4A2E;--leaf-mid:#5A6B41;--leaf-light:#7A8F5A;--leaf-pale:#A8BA88;
+  --white:#F4F1EC;--muted:#7A7870;--border:rgba(255,255,255,0.07);
+  --serif:'Cormorant Garamond',serif;--sans:'Jost',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.04em;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;background:rgba(10,10,8,.92);backdrop-filter:blur(12px);border-bottom:.5px solid var(--border)}
+.nav-brand{display:flex;flex-direction:column;gap:2px}
+.nav-logo{font-family:var(--serif);font-size:20px;font-weight:300;letter-spacing:.18em;color:var(--white);text-decoration:none;text-transform:lowercase}
+.nav-sub{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--leaf-light)}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{padding:.6rem 1.4rem;border:.5px solid var(--leaf-mid);color:var(--leaf-pale)!important;transition:background .25s,color .25s!important}
+.nav-cta:hover{background:var(--leaf-dark);color:var(--white)!important}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:72px;position:relative}
+.hero-botanical{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.05}
+.hero-left{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 3rem;border-right:.5px solid var(--border)}
+.leaf-accent{display:flex;align-items:center;gap:.75rem;margin-bottom:2.5rem}
+.leaf-line{width:32px;height:.5px;background:var(--leaf-mid)}
+.leaf-label{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--leaf-light)}
+.hero-title{font-family:var(--serif);font-size:clamp(52px,5.5vw,82px);font-weight:300;line-height:1.0;letter-spacing:.01em}
+.hero-title em{font-style:italic;color:var(--leaf-pale)}
+.hero-desc{font-size:12px;line-height:2;color:var(--muted);max-width:360px;margin-top:2rem;margin-bottom:3rem}
+.btn-leaf{display:inline-flex;align-items:center;gap:.75rem;padding:1rem 2rem;border:.5px solid var(--leaf-mid);color:var(--white);font-family:var(--sans);font-size:9px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;background:transparent;transition:background .3s,border-color .3s;align-self:flex-start}
+.btn-leaf:hover{background:var(--leaf-dark);border-color:var(--leaf-light)}
+.hero-right{position:relative;z-index:1;background:var(--offblack);overflow:hidden}
+.hero-img-container{position:relative;width:100%;height:100%;min-height:600px}
+.hero-img-container img{width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;position:absolute;inset:0;transition:opacity .8s ease}
+.hero-img-container img.active{opacity:1}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,8,.55) 0%,transparent 50%);z-index:2}
+.hero-img-label{position:absolute;bottom:2rem;left:2rem;z-index:3;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf-pale)}
+.hero-dots{position:absolute;bottom:2rem;right:2rem;z-index:3;display:flex;gap:6px}
+.hero-dot{width:22px;height:1px;background:rgba(255,255,255,.2);cursor:pointer;transition:background .3s}
+.hero-dot.active{background:var(--leaf-pale)}
+
+.marquee-wrap{overflow:hidden;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);padding:1rem 0;background:var(--panel)}
+.marquee-track{display:flex;animation:marquee 32s linear infinite;white-space:nowrap}
+.marquee-track span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:0 2rem;flex-shrink:0}
+.marquee-track span.sep{color:var(--leaf-mid);padding:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.collection{padding:6rem 3rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:2rem;margin-bottom:4rem;border-bottom:.5px solid var(--border)}
+.section-head-left{display:flex;align-items:baseline;gap:1.5rem}
+.section-title{font-family:var(--serif);font-size:38px;font-weight:300;letter-spacing:.03em}
+.section-sub{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf-light)}
+.section-num{font-size:9px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.product-card{background:var(--offblack);position:relative;transition:background .3s}
+.product-card:hover{background:#161614}
+.card-gallery{position:relative;aspect-ratio:3/4;overflow:hidden;background:#0E0E0C}
+.card-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.card-gallery img.active{opacity:1}
+.card-gallery-nav{position:absolute;bottom:1rem;right:1rem;z-index:4;display:flex;gap:4px}
+.card-gallery-dot{width:18px;height:1px;background:rgba(255,255,255,.2);cursor:pointer;transition:background .25s}
+.card-gallery-dot.active{background:var(--leaf-pale)}
+.card-index{position:absolute;top:1.25rem;left:1.5rem;z-index:4;font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.35)}
+
+.card-botanical{position:absolute;bottom:0;left:0;z-index:3;opacity:.07;pointer-events:none;transition:opacity .3s}
+.product-card:hover .card-botanical{opacity:.15}
+.card-info{padding:1.75rem 1.5rem 2rem;border-top:.5px solid var(--border);display:grid;grid-template-columns:1fr auto;align-items:start;gap:1rem}
+.card-name{font-family:var(--serif);font-size:24px;font-weight:300;line-height:1.15;margin-bottom:.5rem}
+.card-meta{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--leaf-light);margin-bottom:.75rem}
+.card-detail{font-size:10px;color:var(--muted);line-height:1.7;margin-top:.75rem}
+.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:1rem}
+.card-price{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:.05em}
+.card-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border:.5px solid var(--leaf-mid);color:var(--leaf-pale);font-family:var(--sans);font-size:8px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;background:transparent;transition:background .25s;white-space:nowrap}
+.card-btn:hover{background:var(--leaf-dark)}
+
+.botanical-divider{display:flex;align-items:center;justify-content:center;padding:4rem 3rem;border-top:.5px solid var(--border);position:relative;overflow:hidden}
+.botanical-divider svg{opacity:.15;max-width:600px}
+.divider-text{position:absolute;font-family:var(--serif);font-size:clamp(26px,3vw,42px);font-weight:300;letter-spacing:.08em;color:var(--white);text-align:center;line-height:1.3}
+.divider-text em{font-style:italic;color:var(--leaf-pale)}
+
+.ethos{display:grid;grid-template-columns:1fr 1fr;border-top:.5px solid var(--border);background:var(--panel)}
+.ethos-left{padding:5rem 3rem;border-right:.5px solid var(--border);position:relative;overflow:hidden}
+.ethos-botanical{position:absolute;bottom:-40px;right:-40px;opacity:.06;pointer-events:none}
+.ethos-eyebrow{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--leaf-light);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.ethos-eyebrow::before{content:'';display:block;width:24px;height:.5px;background:var(--leaf-mid)}
+.ethos-heading{font-family:var(--serif);font-size:clamp(34px,3.2vw,50px);font-weight:300;line-height:1.1;margin-bottom:2rem}
+.ethos-body{font-size:12px;line-height:2;color:var(--muted);max-width:380px}
+.ethos-right{padding:5rem 3rem;display:flex;flex-direction:column;justify-content:center}
+.pillar{padding:1.75rem 0;border-bottom:.5px solid var(--border);display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;align-items:start}
+.pillar:first-child{border-top:.5px solid var(--border)}
+.pillar-num{font-family:var(--serif);font-size:11px;color:var(--leaf-mid);padding-top:3px;font-weight:400;letter-spacing:.1em}
+.pillar-title{font-family:var(--serif);font-size:20px;font-weight:300;margin-bottom:.4rem}
+.pillar-desc{font-size:11px;line-height:1.8;color:var(--muted)}
+
+.redirect-strip{border-top:.5px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.redirect-card{background:var(--offblack);padding:3.5rem 3rem;display:flex;flex-direction:column;gap:1.25rem;text-decoration:none;color:var(--white);transition:background .3s;position:relative;overflow:hidden}
+.redirect-card:hover{background:var(--panel)}
+.redirect-card-botanical{position:absolute;bottom:-20px;right:-20px;opacity:.05;pointer-events:none;transition:opacity .3s}
+.redirect-card:hover .redirect-card-botanical{opacity:.12}
+.redirect-tag{font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--leaf-light);display:flex;align-items:center;gap:.5rem}
+.redirect-tag::before{content:'';display:block;width:18px;height:.5px;background:var(--leaf-mid)}
+.redirect-title{font-family:var(--serif);font-size:30px;font-weight:300;line-height:1.1}
+.redirect-desc{font-size:11px;line-height:1.8;color:var(--muted);max-width:300px}
+.redirect-arrow{font-family:var(--serif);font-size:14px;color:var(--leaf-pale);letter-spacing:.1em;margin-top:auto}
+
+footer{border-top:.5px solid var(--border);padding:3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;background:var(--panel)}
+.footer-logo{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:.15em;text-transform:lowercase;margin-bottom:.5rem;color:var(--white)}
+.footer-sub{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf-light);line-height:2}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.footer-links a{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--leaf-pale)}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
+.footer-right a{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-right a:hover{color:var(--leaf-pale)}
+.footer-bottom{border-top:.5px solid var(--border);padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;background:var(--panel)}
+.footer-bottom span{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-cta{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:3rem 1.5rem 4rem}
+  .collection{padding:4rem 1.5rem}
+  .products-grid{grid-template-columns:1fr}
+  .ethos{grid-template-columns:1fr}
+  .ethos-left{border-right:none;border-bottom:.5px solid var(--border);padding:3rem 1.5rem}
+  .ethos-right{padding:3rem 1.5rem}
+  .redirect-strip{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .footer-right{align-items:flex-start}
+  .footer-bottom{flex-direction:column;gap:.5rem;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <a href="https://www.empatee.co.uk" target="_blank" class="nav-logo">empatee</a>
+    <span class="nav-sub">Core Collection</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#collection">Shop</a></li>
+    <li><a href="#ethos">Ethos</a></li>
+    <li><a href="https://www.empatee.co.uk" target="_blank">All Collections</a></li>
+    <li><a href="https://www.empatee.co.uk/empatee-core-collection" target="_blank" class="nav-cta">Shop Core &rarr;</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <svg class="hero-botanical" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M200 900 Q280 700 320 500 Q360 300 420 100" stroke="#5A6B41" stroke-width="3" fill="none"/>
+    <ellipse cx="270" cy="680" rx="70" ry="22" transform="rotate(-40 270 680)" fill="#3D4A2E"/>
+    <ellipse cx="240" cy="560" rx="60" ry="18" transform="rotate(-50 240 560)" fill="#3D4A2E"/>
+    <ellipse cx="290" cy="440" rx="65" ry="20" transform="rotate(-35 290 440)" fill="#3D4A2E"/>
+    <ellipse cx="330" cy="320" rx="55" ry="17" transform="rotate(-45 330 320)" fill="#3D4A2E"/>
+    <ellipse cx="360" cy="640" rx="68" ry="20" transform="rotate(30 360 640)" fill="#3D4A2E"/>
+    <ellipse cx="380" cy="500" rx="62" ry="18" transform="rotate(40 380 500)" fill="#3D4A2E"/>
+    <ellipse cx="400" cy="380" rx="58" ry="17" transform="rotate(35 400 380)" fill="#3D4A2E"/>
+  </svg>
+  <div class="hero-left">
+    <div class="leaf-accent">
+      <div class="leaf-line"></div>
+      <span class="leaf-label">empatee &mdash; Core Collection</span>
+    </div>
+    <h1 class="hero-title">Rooted<br>in the<br><em>everyday.</em></h1>
+    <p class="hero-desc">Clean cuts. Quiet purpose. The Core Collection is stripped back to what matters &mdash; premium essentials grown from the ground up for daily life.</p>
+    <a href="https://www.empatee.co.uk/empatee-core-collection" target="_blank" class="btn-leaf">Shop Core Collection</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-container" id="heroGallery">
+      <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/8687e985-3a74-4b05-993a-43c4cd6bf662/Half-Zip+Cotton+Polo+Shirt-mockups-1.png?format=1000w" class="active" alt="Half-Zip Polo front">
+      <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/a3a74f49-ccc4-4d59-b2c5-029699b24635/Half-Zip+Cotton+Polo+Shirt-mockups-2.png?format=1000w" alt="Half-Zip Polo back">
+      <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/2d52dae4-6010-4a17-94e8-f5b5a4fd8e54/Quarter-Zip+Drop+Shoulder+Sweatshirt-mockups-1.png?format=1000w" alt="Quarter-Zip black">
+    </div>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-img-label" id="heroLabel">Half-Zip Cotton Polo &mdash; &pound;19.85</div>
+    <div class="hero-dots" id="heroDots">
+      <div class="hero-dot active" data-i="0"></div>
+      <div class="hero-dot" data-i="1"></div>
+      <div class="hero-dot" data-i="2"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Core Collection</span><span class="sep"> &#10022; </span><span>Premium Essentials</span><span class="sep"> &#10022; </span><span>Everyday Wear</span><span class="sep"> &#10022; </span><span>Clean Styling</span><span class="sep"> &#10022; </span><span>Made for Purpose</span><span class="sep"> &#10022; </span><span>empatee.co.uk</span><span class="sep"> &#10022; </span><span>Quiet Confidence</span><span class="sep"> &#10022; </span>
+    <span>Core Collection</span><span class="sep"> &#10022; </span><span>Premium Essentials</span><span class="sep"> &#10022; </span><span>Everyday Wear</span><span class="sep"> &#10022; </span><span>Clean Styling</span><span class="sep"> &#10022; </span><span>Made for Purpose</span><span class="sep"> &#10022; </span><span>empatee.co.uk</span><span class="sep"> &#10022; </span><span>Quiet Confidence</span><span class="sep"> &#10022; </span>
+  </div>
+</div>
+
+<section class="collection" id="collection">
+  <div class="section-head reveal">
+    <div class="section-head-left">
+      <h2 class="section-title">The Pieces</h2>
+      <span class="section-sub">Core Collection</span>
+    </div>
+    <span class="section-num">02 Essential Items</span>
+  </div>
+  <div class="products-grid">
+
+    <!-- POLO -->
+    <article class="product-card reveal">
+      <div class="card-gallery" id="polo-gallery">
+        <span class="card-index">01</span>
+        <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/8687e985-3a74-4b05-993a-43c4cd6bf662/Half-Zip+Cotton+Polo+Shirt-mockups-1.png?format=1000w" class="active" alt="Polo front">
+        <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/a3a74f49-ccc4-4d59-b2c5-029699b24635/Half-Zip+Cotton+Polo+Shirt-mockups-2.png?format=1000w" alt="Polo back">
+        <svg class="card-botanical" width="180" height="220" viewBox="0 0 180 220" fill="none">
+          <path d="M40 220 Q70 160 90 100 Q110 40 130 10" stroke="#5A6B41" stroke-width="2" fill="none"/>
+          <ellipse cx="65" cy="170" rx="45" ry="13" transform="rotate(-38 65 170)" fill="#3D4A2E"/>
+          <ellipse cx="55" cy="130" rx="40" ry="11" transform="rotate(-48 55 130)" fill="#3D4A2E"/>
+          <ellipse cx="80" cy="90" rx="42" ry="12" transform="rotate(-33 80 90)" fill="#3D4A2E"/>
+          <ellipse cx="100" cy="160" rx="38" ry="11" transform="rotate(28 100 160)" fill="#3D4A2E"/>
+          <ellipse cx="110" cy="120" rx="36" ry="10" transform="rotate(35 110 120)" fill="#3D4A2E"/>
+        </svg>
+        <div class="card-gallery-nav">
+          <div class="card-gallery-dot active" data-gallery="polo-gallery" data-i="0"></div>
+          <div class="card-gallery-dot" data-gallery="polo-gallery" data-i="1"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div>
+          <div class="card-meta">Cotton &middot; Relaxed Fit &middot; Half-Zip</div>
+          <div class="card-name">Half-Zip<br>Cotton Polo</div>
+          <div class="card-detail">Premium 100% cotton. Clean collar with half-zip opening. An everyday essential built to last.</div>
+        </div>
+        <div class="card-right">
+          <div class="card-price">&pound;19.85</div>
+          <a href="https://www.empatee.co.uk/shop-EPgbf/p/half-zip-cotton-polo-shirt" target="_blank" class="card-btn">Shop Now &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUARTER ZIP -->
+    <article class="product-card reveal">
+      <div class="card-gallery" id="qzip-gallery">
+        <span class="card-index">02</span>
+        <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/a04ed3e6-5695-4482-bc6f-9e4d48e58e55/Quarter-Zip+Drop+Shoulder+Sweatshirt-mockups-7.png?format=1000w" class="active" alt="Quarter Zip grey">
+        <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/1ae62b4d-d00b-48bb-9b7c-e5c8524fa38c/Quarter-Zip+Drop+Shoulder+Sweatshirt-mockups-4.png?format=1000w" alt="Quarter Zip grey back">
+        <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/2f6b28b9-dcdb-4ca8-be18-9a0d506f3f08/Quarter-Zip+Drop+Shoulder+Sweatshirt-mockups-2.png?format=1000w" alt="Quarter Zip black">
+        <img src="https://images.squarespace-cdn.com/content/v1/68f54c167d88925a4bd13b26/2d52dae4-6010-4a17-94e8-f5b5a4fd8e54/Quarter-Zip+Drop+Shoulder+Sweatshirt-mockups-1.png?format=1000w" alt="Quarter Zip black back">
+        <svg class="card-botanical" width="180" height="220" viewBox="0 0 180 220" fill="none">
+          <path d="M40 220 Q70 160 90 100 Q110 40 130 10" stroke="#5A6B41" stroke-width="2" fill="none"/>
+          <ellipse cx="65" cy="170" rx="45" ry="13" transform="rotate(-38 65 170)" fill="#3D4A2E"/>
+          <ellipse cx="55" cy="130" rx="40" ry="11" transform="rotate(-48 55 130)" fill="#3D4A2E"/>
+          <ellipse cx="80" cy="90" rx="42" ry="12" transform="rotate(-33 80 90)" fill="#3D4A2E"/>
+          <ellipse cx="100" cy="160" rx="38" ry="11" transform="rotate(28 100 160)" fill="#3D4A2E"/>
+          <ellipse cx="110" cy="120" rx="36" ry="10" transform="rotate(35 110 120)" fill="#3D4A2E"/>
+        </svg>
+        <div class="card-gallery-nav">
+          <div class="card-gallery-dot active" data-gallery="qzip-gallery" data-i="0"></div>
+          <div class="card-gallery-dot" data-gallery="qzip-gallery" data-i="1"></div>
+          <div class="card-gallery-dot" data-gallery="qzip-gallery" data-i="2"></div>
+          <div class="card-gallery-dot" data-gallery="qzip-gallery" data-i="3"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div>
+          <div class="card-meta">Fleece &middot; Drop Shoulder &middot; Black &amp; Grey</div>
+          <div class="card-name">Versatile<br>Quarter-Zip</div>
+          <div class="card-detail">Drop shoulder silhouette with quarter-zip collar. Available in Grey &amp; Black. Built for layering.</div>
+        </div>
+        <div class="card-right">
+          <div class="card-price">&pound;27.95</div>
+          <a href="https://www.empatee.co.uk/shop-EPgbf/p/versatile-simple-quarter-zip-sweater" target="_blank" class="card-btn">Shop Now &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="botanical-divider reveal">
+  <svg width="700" height="200" viewBox="0 0 700 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 200 Q180 130 220 80 Q260 30 300 10" stroke="#5A6B41" stroke-width="2.5" fill="none"/>
+    <ellipse cx="160" cy="155" rx="55" ry="16" transform="rotate(-40 160 155)" fill="#3D4A2E"/>
+    <ellipse cx="148" cy="115" rx="48" ry="14" transform="rotate(-50 148 115)" fill="#3D4A2E"/>
+    <ellipse cx="185" cy="80" rx="52" ry="15" transform="rotate(-32 185 80)" fill="#3D4A2E"/>
+    <ellipse cx="225" cy="130" rx="46" ry="13" transform="rotate(30 225 130)" fill="#3D4A2E"/>
+    <ellipse cx="238" cy="90" rx="44" ry="12" transform="rotate(38 238 90)" fill="#3D4A2E"/>
+    <path d="M600 200 Q520 130 480 80 Q440 30 400 10" stroke="#5A6B41" stroke-width="2.5" fill="none"/>
+    <ellipse cx="540" cy="155" rx="55" ry="16" transform="rotate(40 540 155)" fill="#3D4A2E"/>
+    <ellipse cx="552" cy="115" rx="48" ry="14" transform="rotate(50 552 115)" fill="#3D4A2E"/>
+    <ellipse cx="515" cy="80" rx="52" ry="15" transform="rotate(32 515 80)" fill="#3D4A2E"/>
+    <ellipse cx="475" cy="130" rx="46" ry="13" transform="rotate(-30 475 130)" fill="#3D4A2E"/>
+    <ellipse cx="462" cy="90" rx="44" ry="12" transform="rotate(-38 462 90)" fill="#3D4A2E"/>
+  </svg>
+  <div class="divider-text">Simple pieces.<br><em>Worn with intention.</em></div>
+</div>
+
+<section class="ethos" id="ethos">
+  <div class="ethos-left reveal">
+    <div class="ethos-eyebrow">Why Core</div>
+    <h2 class="ethos-heading">Built to last.<br>Worn daily.</h2>
+    <p class="ethos-body">The Core Collection is empatee stripped back to its roots. No excess, no noise &mdash; just well-considered pieces designed to integrate seamlessly into your wardrobe and your life.<br><br>Every cut is deliberate. Every fabric chosen for how it holds after months of real wear. This is the foundation everything else builds on.</p>
+    <svg class="ethos-botanical" width="260" height="260" viewBox="0 0 260 260" fill="none">
+      <path d="M50 260 Q100 180 130 110 Q160 40 180 10" stroke="#5A6B41" stroke-width="2.5" fill="none"/>
+      <ellipse cx="85" cy="210" rx="60" ry="18" transform="rotate(-38 85 210)" fill="#3D4A2E"/>
+      <ellipse cx="70" cy="165" rx="52" ry="15" transform="rotate(-48 70 165)" fill="#3D4A2E"/>
+      <ellipse cx="105" cy="120" rx="56" ry="16" transform="rotate(-33 105 120)" fill="#3D4A2E"/>
+      <ellipse cx="130" cy="195" rx="50" ry="14" transform="rotate(28 130 195)" fill="#3D4A2E"/>
+      <ellipse cx="145" cy="150" rx="48" ry="14" transform="rotate(36 145 150)" fill="#3D4A2E"/>
+    </svg>
+  </div>
+  <div class="ethos-right reveal">
+    <div class="pillar"><span class="pillar-num">I</span><div><div class="pillar-title">Material First</div><p class="pillar-desc">Premium cotton and fleece blends chosen for how they feel after months of wear &mdash; not just on the hanger.</p></div></div>
+    <div class="pillar"><span class="pillar-num">II</span><div><div class="pillar-title">Clean Aesthetic</div><p class="pillar-desc">No unnecessary branding. No trend-chasing. Pieces that look as good in six months as day one.</p></div></div>
+    <div class="pillar"><span class="pillar-num">III</span><div><div class="pillar-title">Versatile by Design</div><p class="pillar-desc">From morning to evening &mdash; Core pieces move with you without needing a wardrobe change.</p></div></div>
+    <div class="pillar"><span class="pillar-num">IV</span><div><div class="pillar-title">Purpose Driven</div><p class="pillar-desc">Part of the empatee family &mdash; a brand built on intention, alongside the Falastin Collection which gives back with every purchase.</p></div></div>
+  </div>
+</section>
+
+<section class="redirect-strip reveal">
+  <a href="https://www.empatee.co.uk" target="_blank" class="redirect-card">
+    <div class="redirect-tag">All Collections</div>
+    <div class="redirect-title">Explore the full<br>empatee world</div>
+    <div class="redirect-desc">Browse Core essentials alongside the Falastin Collection &mdash; cause-driven streetwear with &pound;3 donated per purchase.</div>
+    <div class="redirect-arrow">empatee.co.uk &rarr;</div>
+    <svg class="redirect-card-botanical" width="220" height="220" viewBox="0 0 220 220" fill="none">
+      <path d="M50 220 Q90 150 110 90 Q130 30 150 5" stroke="#5A6B41" stroke-width="2" fill="none"/>
+      <ellipse cx="78" cy="178" rx="52" ry="15" transform="rotate(-38 78 178)" fill="#3D4A2E"/>
+      <ellipse cx="66" cy="138" rx="46" ry="13" transform="rotate(-48 66 138)" fill="#3D4A2E"/>
+      <ellipse cx="94" cy="100" rx="50" ry="14" transform="rotate(-33 94 100)" fill="#3D4A2E"/>
+      <ellipse cx="120" cy="165" rx="44" ry="12" transform="rotate(28 120 165)" fill="#3D4A2E"/>
+    </svg>
+  </a>
+  <a href="https://www.empatee.co.uk/empatee-core-collection" target="_blank" class="redirect-card">
+    <div class="redirect-tag">Shop Now</div>
+    <div class="redirect-title">Go straight to<br>Core Collection</div>
+    <div class="redirect-desc">Half-Zip Cotton Polo from &pound;19.85. Versatile Quarter-Zip from &pound;27.95. Simple pieces, worn with intention.</div>
+    <div class="redirect-arrow">Shop Core &rarr;</div>
+    <svg class="redirect-card-botanical" width="220" height="220" viewBox="0 0 220 220" fill="none">
+      <path d="M50 220 Q90 150 110 90 Q130 30 150 5" stroke="#5A6B41" stroke-width="2" fill="none"/>
+      <ellipse cx="78" cy="178" rx="52" ry="15" transform="rotate(-38 78 178)" fill="#3D4A2E"/>
+      <ellipse cx="66" cy="138" rx="46" ry="13" transform="rotate(-48 66 138)" fill="#3D4A2E"/>
+      <ellipse cx="94" cy="100" rx="50" ry="14" transform="rotate(-33 94 100)" fill="#3D4A2E"/>
+      <ellipse cx="120" cy="165" rx="44" ry="12" transform="rotate(28 120 165)" fill="#3D4A2E"/>
+    </svg>
+  </a>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">empatee</div>
+    <div class="footer-sub">Core Collection<br>empatee.co.uk<br>London, UK</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="https://www.empatee.co.uk/shipping-and-returns" target="_blank">Shipping &amp; Returns</a></li>
+    <li><a href="https://www.empatee.co.uk/terms-conditions" target="_blank">Terms &amp; Conditions</a></li>
+    <li><a href="https://www.empatee.co.uk/privacy-policy" target="_blank">Privacy Policy</a></li>
+    <li><a href="https://www.empatee.co.uk/contact" target="_blank">Contact</a></li>
+    <li><a href="https://www.empatee.co.uk/palestine-collection" target="_blank">Falastin Collection</a></li>
+  </ul>
+  <div class="footer-right">
+    <a href="https://instagram.com/empa.tee" target="_blank">Instagram @empa.tee</a>
+    <a href="https://tiktok.com/@empa.tee" target="_blank">TikTok @empa.tee</a>
+    <a href="https://www.empatee.co.uk" target="_blank">empatee.co.uk</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>&copy; 2025 empatee &mdash; Core Collection</span>
+  <span>Premium Streetwear &middot; Made for Purpose</span>
+</div>
+
+<script>
+// HERO SLIDESHOW
+const heroImgs = document.querySelectorAll('#heroGallery img');
+const heroDots = document.querySelectorAll('#heroDots .hero-dot');
+const heroLabels = ['Half-Zip Cotton Polo \u2014 \u00a319.85','Half-Zip Cotton Polo \u2014 Back View','Versatile Quarter-Zip \u2014 \u00a327.95'];
+const heroLabelEl = document.getElementById('heroLabel');
+let heroIdx = 0, heroTimer;
+
+function setHero(i) {
+  heroImgs[heroIdx].classList.remove('active');
+  heroDots[heroIdx].classList.remove('active');
+  heroIdx = i;
+  heroImgs[heroIdx].classList.add('active');
+  heroDots[heroIdx].classList.add('active');
+  heroLabelEl.textContent = heroLabels[heroIdx];
+}
+
+heroDots.forEach(dot => dot.addEventListener('click', () => {
+  clearInterval(heroTimer);
+  setHero(+dot.dataset.i);
+  heroTimer = setInterval(() => setHero((heroIdx+1)%3), 4500);
+}));
+heroTimer = setInterval(() => setHero((heroIdx+1)%3), 4500);
+
+// CARD GALLERY DOTS
+document.querySelectorAll('.card-gallery-dot').forEach(dot => {
+  dot.addEventListener('click', () => {
+    const galleryId = dot.dataset.gallery;
+    const idx = +dot.dataset.i;
+    const gallery = document.getElementById(galleryId);
+    const imgs = Array.from(gallery.querySelectorAll('img'));
+    imgs.forEach((img, i) => img.classList.toggle('active', i === idx));
+    gallery.querySelectorAll('.card-gallery-dot').forEach((d,i) => d.classList.toggle('active', i === idx));
+  });
+});
+
+
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 90);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
